@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Variables ─────────────────────────────── */
+:root {
+    --bg-base:    #080807;
+    --bg-1:       #0f0f0d;
+    --bg-2:       #171714;
+    --bg-3:       #1f1f1b;
+
+    --border-subtle:  #1e1e1a;
+    --border-default: #272721;
+    --border-strong:  #383830;
+
+    --text-primary:   #f0eee8;
+    --text-secondary: #a8a69e;
+    --text-tertiary:  #5a5850;
+
+    --gold:        #C8A96E;
+    --gold-light:  #E8D5A3;
+    --gold-dim:    #8A6F3A;
+    --gold-subtle: rgba(200, 169, 110, 0.08);
+    --gold-border: rgba(200, 169, 110, 0.22);
+
+    --danger:  #e07070;
+    --warning: #e8b86d;
+}
+
+/* ─── Base reset ────────────────────────────────── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+/* ─── Scrollbar ─────────────────────────────────── */
+::-webkit-scrollbar        { width: 4px; height: 4px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: var(--border-default); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
+
+/* ─── Selection ─────────────────────────────────── */
+::selection {
+    background: rgba(200, 169, 110, 0.2);
+    color: var(--text-primary);
+}
+
+/* ─── Focus ring ────────────────────────────────── */
+:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--gold-border);
+}
+
+/* ─── Component layer ───────────────────────────── */
+@layer components {
+
+    /* Buttons */
+    .btn-primary {
+        @apply inline-flex items-center gap-2 px-20 py-8 rounded-lg
+        font-sans font-medium text-13 text-bg-base
+        transition-all duration-150 cursor-pointer select-none;
+        background: var(--gold);
+    }
+    .btn-primary:hover  { background: var(--gold-light); }
+    .btn-primary:active { background: var(--gold-dim); }
+
+    .btn-secondary {
+        @apply inline-flex items-center gap-2 px-16 py-8 rounded-lg
+        font-sans font-medium text-13 text-text-secondary
+        border border-border-default bg-bg-2
+        transition-all duration-150 cursor-pointer select-none;
+    }
+    .btn-secondary:hover {
+        @apply border-border-strong text-text-primary;
+    }
+
+    .btn-ghost {
+        @apply inline-flex items-center gap-2 px-12 py-8 rounded-lg
+        font-sans text-13 text-text-tertiary
+        transition-all duration-150 cursor-pointer select-none;
+    }
+    .btn-ghost:hover {
+        background: rgba(255, 255, 255, 0.04);
+        @apply text-text-secondary;
+    }
+
+    /* Input */
+    .input-base {
+        @apply w-full px-12 py-8 rounded-lg
+        bg-bg-2 border border-border-default
+        font-sans text-13 text-text-primary
+        placeholder:text-text-tertiary
+        transition-all duration-150 outline-none;
+    }
+    .input-base:focus {
+        border-color: var(--gold-border);
+        box-shadow: 0 0 0 3px rgba(200, 169, 110, 0.10);
+    }
+
+    /* Card */
+    .card {
+        @apply bg-bg-1 border border-border-subtle rounded-xl
+        transition-all duration-150;
+    }
+    .card:hover {
+        @apply border-border-default;
+    }
+    .card-elevated {
+        @apply bg-bg-2 border border-border-default rounded-xl;
+    }
+
+    /* Badge */
+    .badge {
+        @apply inline-flex items-center px-8 py-4
+        font-tech text-10 text-text-tertiary
+        bg-bg-3 border border-border-default rounded-sm;
+    }
+    .badge-gold {
+        @apply inline-flex items-center px-8 py-4
+        font-tech text-10 rounded-sm;
+        background: var(--gold-subtle);
+        border: 1px solid var(--gold-border);
+        color: var(--gold);
+    }
+    .badge-danger {
+        @apply inline-flex items-center px-8 py-4
+        font-tech text-10 text-danger rounded-sm;
+        background: rgba(224, 112, 112, 0.08);
+        border: 1px solid rgba(224, 112, 112, 0.25);
+    }
+
+    /* Avatar */
+    .avatar {
+        @apply inline-flex items-center justify-center
+        rounded-full font-sans font-semibold
+        select-none shrink-0;
+    }
+
+    /* Divider */
+    .divider {
+        @apply w-full border-t border-border-subtle;
+    }
+}
+
+/* ─── Utility layer ─────────────────────────────── */
+@layer utilities {
+    .text-gold     { color: var(--gold); }
+    .bg-gold-subtle { background: var(--gold-subtle); }
+    .border-gold   { border-color: var(--gold-border); }
+
+    .font-serif { font-family: 'DM Serif Display', Georgia, serif; }
+    .font-mono  { font-family: 'DM Mono', monospace; }
+    .font-tech  { font-family: 'JetBrains Mono', monospace; }
+
+    .hover-surface:hover { background: rgba(255, 255, 255, 0.035); }
+    .active-surface:active { background: rgba(255, 255, 255, 0.06); }
+}
