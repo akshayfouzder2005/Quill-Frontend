@@ -1,16 +1,47 @@
-export default function App() {
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import LoginPage from './pages/LoginPage'
+import RegisterPage from './pages/RegisterPage'
+import ProtectedRoute from './components/shared/ProtectedRoute'
+
+const queryClient = new QueryClient({
+    defaultOptions: {
+        queries: {
+            retry: 1,
+            staleTime: 1000 * 60 * 5,
+        },
+    },
+})
+
+// Placeholder pages — will be built in later steps
+function DashboardPage() {
     return (
         <div className="min-h-screen bg-bg-base flex items-center justify-center">
-            <div className="text-center">
-                <h1 className="font-serif text-68 text-text-primary mb-8">Quill</h1>
-                <p className="font-sans text-15 text-text-secondary mb-4">
-                    Write together.{' '}
-                    <em className="font-serif text-gold italic">Think together.</em>
-                </p>
-                <p className="font-tech text-11 text-text-tertiary">
-                    Design system loaded ✓
-                </p>
-            </div>
+            <p className="font-sans text-text-secondary">
+                Dashboard — Step 3 coming next
+            </p>
         </div>
+    )
+}
+
+export default function App() {
+    return (
+        <QueryClientProvider client={queryClient}>
+            <BrowserRouter>
+                <Routes>
+                    <Route path="/" element={<Navigate to="/dashboard" replace />} />
+                    <Route path="/login" element={<LoginPage />} />
+                    <Route path="/register" element={<RegisterPage />} />
+                    <Route
+                        path="/dashboard"
+                        element={
+                            <ProtectedRoute>
+                                <DashboardPage />
+                            </ProtectedRoute>
+                        }
+                    />
+                </Routes>
+            </BrowserRouter>
+        </QueryClientProvider>
     )
 }
