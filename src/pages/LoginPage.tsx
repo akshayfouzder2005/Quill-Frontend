@@ -10,10 +10,10 @@ export default function LoginPage() {
     const navigate = useNavigate()
     const setAuthenticated = useAuthStore((s) => s.setAuthenticated)
 
-    const [email, setEmail]       = useState('')
+    const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
-    const [error, setError]       = useState('')
-    const [loading, setLoading]   = useState(false)
+    const [error, setError] = useState('')
+    const [loading, setLoading] = useState(false)
 
     async function handleSubmit(e: React.FormEvent) {
         e.preventDefault()
@@ -50,12 +50,12 @@ export default function LoginPage() {
             >
                 {/* Logo */}
                 <div className="flex justify-center mb-[32px]">
-                    <Logo size="lg" />
+                    <Logo size="lg"/>
                 </div>
 
                 {/* Heading */}
                 <h1 className="font-serif text-[24px] text-text-primary text-center mb-[4px]"
-                    style={{ letterSpacing: '-0.01em' }}>
+                    style={{letterSpacing: '-0.01em'}}>
                     Welcome back
                 </h1>
                 <p className="font-sans text-[13px] text-text-tertiary text-center mb-[28px]">
@@ -84,7 +84,8 @@ export default function LoginPage() {
 
                     {/* Error */}
                     {error && (
-                        <div className="flex items-center gap-2 px-[12px] py-[10px] bg-danger/[0.08] border border-danger/25 rounded-lg">
+                        <div
+                            className="flex items-center gap-2 px-[12px] py-[10px] bg-danger/[0.08] border border-danger/25 rounded-lg">
                             <span className="text-danger text-[12px] font-sans">{error}</span>
                         </div>
                     )}
@@ -102,9 +103,9 @@ export default function LoginPage() {
 
                 {/* Divider */}
                 <div className="flex items-center gap-3 my-[24px]">
-                    <div className="flex-1 h-px bg-border-subtle" />
+                    <div className="flex-1 h-px bg-border-subtle"/>
                     <span className="font-tech text-[10px] text-text-tertiary">OR</span>
-                    <div className="flex-1 h-px bg-border-subtle" />
+                    <div className="flex-1 h-px bg-border-subtle"/>
                 </div>
 
                 {/* Register link */}
